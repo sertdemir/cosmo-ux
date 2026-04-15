@@ -1,0 +1,229 @@
+/**
+ * Cosmo-UX Design Tokens — Single Source of Truth
+ *
+ * These CSS variables drive the entire design system.
+ * - Do NOT use raw hex values or arbitrary Tailwind utilities anywhere else.
+ * - When updating: sync `src/lib/tokens.ts` so TypeScript reflects the same values.
+ * - Brand-level tokens sit in `:root`; semantic tokens layer on top.
+ *
+ * Reference: knowledge/brand/colors.md, knowledge/brand/typography.md
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/* BRAND LAYER — raw tokens (colors, font families, base scales)      */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Neutral scale (OKLCH lightness steps) */
+  --cosmo-neutral-0: oklch(1 0 0);
+  --cosmo-neutral-50: oklch(0.985 0 0);
+  --cosmo-neutral-100: oklch(0.97 0 0);
+  --cosmo-neutral-200: oklch(0.922 0 0);
+  --cosmo-neutral-300: oklch(0.87 0 0);
+  --cosmo-neutral-400: oklch(0.708 0 0);
+  --cosmo-neutral-500: oklch(0.556 0 0);
+  --cosmo-neutral-600: oklch(0.439 0 0);
+  --cosmo-neutral-700: oklch(0.371 0 0);
+  --cosmo-neutral-800: oklch(0.269 0 0);
+  --cosmo-neutral-900: oklch(0.205 0 0);
+  --cosmo-neutral-950: oklch(0.145 0 0);
+
+  /* Brand accent (placeholder — update via knowledge/brand/colors.md) */
+  --cosmo-brand-50: oklch(0.97 0.02 260);
+  --cosmo-brand-100: oklch(0.94 0.05 260);
+  --cosmo-brand-200: oklch(0.88 0.09 260);
+  --cosmo-brand-300: oklch(0.8 0.14 260);
+  --cosmo-brand-400: oklch(0.7 0.19 260);
+  --cosmo-brand-500: oklch(0.62 0.22 260);
+  --cosmo-brand-600: oklch(0.55 0.22 260);
+  --cosmo-brand-700: oklch(0.47 0.2 260);
+  --cosmo-brand-800: oklch(0.4 0.17 260);
+  --cosmo-brand-900: oklch(0.34 0.14 260);
+  --cosmo-brand-950: oklch(0.25 0.1 260);
+
+  /* Status hues */
+  --cosmo-success-500: oklch(0.65 0.18 150);
+  --cosmo-warning-500: oklch(0.78 0.16 85);
+  --cosmo-danger-500: oklch(0.58 0.24 27);
+  --cosmo-info-500: oklch(0.62 0.2 230);
+
+  /* ---------------------------------------------------------------- */
+  /* SEMANTIC LAYER — consumed by components                          */
+  /* ---------------------------------------------------------------- */
+  --radius: 0.625rem;
+
+  --background: var(--cosmo-neutral-0);
+  --foreground: var(--cosmo-neutral-950);
+
+  --card: var(--cosmo-neutral-0);
+  --card-foreground: var(--cosmo-neutral-950);
+
+  --popover: var(--cosmo-neutral-0);
+  --popover-foreground: var(--cosmo-neutral-950);
+
+  --primary: var(--cosmo-brand-600);
+  --primary-foreground: var(--cosmo-neutral-0);
+
+  --secondary: var(--cosmo-neutral-100);
+  --secondary-foreground: var(--cosmo-neutral-900);
+
+  --muted: var(--cosmo-neutral-100);
+  --muted-foreground: var(--cosmo-neutral-500);
+
+  --accent: var(--cosmo-neutral-100);
+  --accent-foreground: var(--cosmo-neutral-900);
+
+  --destructive: var(--cosmo-danger-500);
+  --destructive-foreground: var(--cosmo-neutral-0);
+
+  --success: var(--cosmo-success-500);
+  --warning: var(--cosmo-warning-500);
+  --info: var(--cosmo-info-500);
+
+  --border: var(--cosmo-neutral-200);
+  --input: var(--cosmo-neutral-200);
+  --ring: var(--cosmo-brand-500);
+
+  /* Sidebar surfaces (dashboard) */
+  --sidebar: var(--cosmo-neutral-50);
+  --sidebar-foreground: var(--cosmo-neutral-950);
+  --sidebar-primary: var(--cosmo-brand-600);
+  --sidebar-primary-foreground: var(--cosmo-neutral-0);
+  --sidebar-accent: var(--cosmo-neutral-100);
+  --sidebar-accent-foreground: var(--cosmo-neutral-900);
+  --sidebar-border: var(--cosmo-neutral-200);
+  --sidebar-ring: var(--cosmo-brand-500);
+
+  /* Chart palette */
+  --chart-1: var(--cosmo-brand-500);
+  --chart-2: var(--cosmo-info-500);
+  --chart-3: var(--cosmo-success-500);
+  --chart-4: var(--cosmo-warning-500);
+  --chart-5: var(--cosmo-danger-500);
+}
+
+/* ------------------------------------------------------------------ */
+/* DARK MODE — semantic overrides only (brand palette is stable)      */
+/* ------------------------------------------------------------------ */
+.dark {
+  --background: var(--cosmo-neutral-950);
+  --foreground: var(--cosmo-neutral-50);
+
+  --card: var(--cosmo-neutral-900);
+  --card-foreground: var(--cosmo-neutral-50);
+
+  --popover: var(--cosmo-neutral-900);
+  --popover-foreground: var(--cosmo-neutral-50);
+
+  --primary: var(--cosmo-brand-400);
+  --primary-foreground: var(--cosmo-neutral-950);
+
+  --secondary: var(--cosmo-neutral-800);
+  --secondary-foreground: var(--cosmo-neutral-50);
+
+  --muted: var(--cosmo-neutral-800);
+  --muted-foreground: var(--cosmo-neutral-400);
+
+  --accent: var(--cosmo-neutral-800);
+  --accent-foreground: var(--cosmo-neutral-50);
+
+  --destructive: oklch(0.704 0.191 22);
+  --destructive-foreground: var(--cosmo-neutral-50);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--cosmo-brand-400);
+
+  --sidebar: var(--cosmo-neutral-900);
+  --sidebar-foreground: var(--cosmo-neutral-50);
+  --sidebar-primary: var(--cosmo-brand-400);
+  --sidebar-primary-foreground: var(--cosmo-neutral-950);
+  --sidebar-accent: var(--cosmo-neutral-800);
+  --sidebar-accent-foreground: var(--cosmo-neutral-50);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--cosmo-brand-400);
+}
+
+/* ------------------------------------------------------------------ */
+/* THEME MAPPING — make every semantic token a Tailwind utility       */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Brand tokens as utilities (for edge cases) */
+  --color-brand-50: var(--cosmo-brand-50);
+  --color-brand-100: var(--cosmo-brand-100);
+  --color-brand-200: var(--cosmo-brand-200);
+  --color-brand-300: var(--cosmo-brand-300);
+  --color-brand-400: var(--cosmo-brand-400);
+  --color-brand-500: var(--cosmo-brand-500);
+  --color-brand-600: var(--cosmo-brand-600);
+  --color-brand-700: var(--cosmo-brand-700);
+  --color-brand-800: var(--cosmo-brand-800);
+  --color-brand-900: var(--cosmo-brand-900);
+  --color-brand-950: var(--cosmo-brand-950);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}

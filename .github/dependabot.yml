@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      critical-stack:
+        patterns:
+          - "next"
+          - "react"
+          - "react-dom"
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "storybook"
+          - "@storybook/*"
+          - "@biomejs/biome"
+          - "vitest"
+          - "@vitest/*"
+        update-types:
+          - "minor"
+          - "patch"
+      dev-deps:
+        dependency-type: "development"
+        exclude-patterns:
+          - "next"
+          - "react*"
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "storybook"
+          - "@storybook/*"
+          - "@biomejs/biome"
+          - "vitest"
+          - "@vitest/*"
+      prod-deps:
+        dependency-type: "production"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
