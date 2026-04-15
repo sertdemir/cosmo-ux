@@ -37,6 +37,19 @@ cosmo-ux/
 
 Everything else you ask Claude to run for you.
 
+## Live Storybook
+
+A static Storybook build is automatically deployed to **GitHub Pages** on
+every push to `main`:
+
+- URL: **https://sertdemir.github.io/cosmo-ux/** (available after the first
+  `main` deploy + GitHub Pages is enabled under `Settings → Pages → Source:
+  GitHub Actions`)
+- Workflow: `.github/workflows/deploy-storybook.yml`
+
+You can share this URL with colleagues who want to browse the components
+without installing anything.
+
 ## First-time setup
 
 ```bash
