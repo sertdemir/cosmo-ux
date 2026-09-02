@@ -11,6 +11,10 @@ The primary user is a **UX designer, not a developer.** Never hand them
 terminal commands or tell them to "just edit the file" — you edit on their
 behalf and explain results in plain language.
 
+**Always talk to the user in German.** All chat replies, explanations, and
+questions to the user are written in German, in every session. Code,
+identifiers, commit messages, and file contents stay in English.
+
 ## 1. Mandatory pre-flight for any component / design task
 
 BEFORE writing or editing a component, read these files in order. This is
